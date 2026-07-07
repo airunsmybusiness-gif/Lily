@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+
+/* ————————————————————————————————
+   Lily — design tokens
+   Warm paper by day, graphite by night.
+   One accent. It only ever means "alive".
+   ———————————————————————————————— */
+
+:root {
+  --bg: #f5f1e8;
+  --raised: #faf7f0;
+  --ink: #201d18;
+  --muted: #71695b;
+  --line: #e2daca;
+  --accent: #2f6b3f;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #141310;
+  --raised: #1c1a16;
+  --ink: #ece6d9;
+  --muted: #96907f;
+  --line: #2b2822;
+  --accent: #8cc49a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Small mono labels — the machinery voice */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Page entrance — one quiet movement, never per-element confetti */
+.enter {
+  animation: enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Curiosity reward: rows reveal one extra line when leaned into */
+.reveal-parent .reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  opacity: 0;
+}
+.reveal-parent:hover .reveal,
+.reveal-parent:focus-within .reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.reveal > * {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+  .reveal-parent .reveal {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Long-form prose — the notebook voice */
+.prose {
+  font-size: 1.1875rem;
+  line-height: 1.75;
+  max-width: 42rem;
+}
+.prose > * + * {
+  margin-top: 1.25em;
+}
+.prose h2,
+.prose h3 {
+  font-variation-settings: 'SOFT' 60;
+  font-weight: 560;
+  line-height: 1.25;
+  margin-top: 2.25em;
+}
+.prose h2 {
+  font-size: 1.5em;
+}
+.prose h3 {
+  font-size: 1.2em;
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  color: var(--accent);
+}
+.prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1.25rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  line-height: 1.6;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.25rem;
+  overflow-x: auto;
+}
+.prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.5rem;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose hr {
+  border: none;
+  text-align: center;
+  margin: 3em 0;
+}
+.prose hr::after {
+  content: '· · ·';
+  color: var(--muted);
+  letter-spacing: 0.6em;
+}
+.prose img {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
